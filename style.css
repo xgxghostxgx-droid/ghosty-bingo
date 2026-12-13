@@ -7,3 +7,5 @@ form,.toolbar,.players,#settings{display:flex;flex-wrap:wrap;gap:8px;margin:12px
 
 /* V1.3: large coloured bingo dots, fixed positions for both players. */
 .marks{width:100%;gap:6%;min-height:0;flex-shrink:0}.mark{display:block;width:32%;max-width:48px;aspect-ratio:1;border-radius:50%;background:var(--p);opacity:.85;flex-shrink:0}.task{max-height:55%}.off{visibility:hidden}
+/* V1.4: flexible player count and initial configuration */
+#settings h2{flex-basis:100%;margin:0;font-size:20px}.player-setting{display:flex;align-items:center;gap:8px;flex-basis:100%}.players{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}.marks{display:grid;grid-template-columns:repeat(min(var(--players,2),4),minmax(0,1fr));width:82%;gap:3px;justify-items:center}.mark{width:100%;max-width:48px}.marks:has(.mark:nth-child(5)){width:72%}.cell .task{max-height:55%}
