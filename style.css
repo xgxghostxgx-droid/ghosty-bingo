@@ -7,5 +7,12 @@ form,.toolbar,.players,#settings{display:flex;flex-wrap:wrap;gap:8px;margin:12px
 
 /* V1.3: large coloured bingo dots, fixed positions for both players. */
 .marks{width:100%;gap:6%;min-height:0;flex-shrink:0}.mark{display:block;width:32%;max-width:48px;aspect-ratio:1;border-radius:50%;background:var(--p);opacity:.85;flex-shrink:0}.task{max-height:55%}.off{visibility:hidden}
-/* V1.4: flexible player count and initial configuration */
-#settings h2{flex-basis:100%;margin:0;font-size:20px}.player-setting{display:flex;align-items:center;gap:8px;flex-basis:100%}.players{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}.marks{display:grid;grid-template-columns:repeat(min(var(--players,2),4),minmax(0,1fr));width:82%;gap:3px;justify-items:center}.mark{width:100%;max-width:48px}.marks:has(.mark:nth-child(5)){width:72%}.cell .task{max-height:55%}
+
+/* Bingo: laufender goldener LED-Rand, nur auf vollständigen Linien. */
+@property --glow-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.board .cell.bingo-winner { position:relative; isolation:isolate; box-shadow:inset 0 0 9px #ffbd3355; }
+.board .cell.bingo-winner::after { content:''; position:absolute; inset:0; border:3px solid transparent; pointer-events:none; z-index:2; background:repeating-conic-gradient(from var(--glow-angle),#ab6200 0deg,#ffb300 12deg,#fff8bd 22deg,#ffcf48 28deg,#ab6200 45deg) border-box; -webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0); mask-composite:exclude; animation:ghosty-chase 3s linear infinite; animation-delay:var(--glow-delay,0s); }
+@keyframes ghosty-chase { to { --glow-angle:360deg; } }
+@media (prefers-reduced-motion:reduce) { .board .cell.bingo-winner::after { animation:none; } }
+#effects-panel { padding:12px; margin:8px 0; border:1px solid #ddd; background:#f5f5f5; }
+#glow-toggle { width:18px; height:18px; accent-color:#a66a00; cursor:pointer; }
