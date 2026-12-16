@@ -1,21 +1,58 @@
-# Ghosty Bingo V2.0 – Team Bingo & Challenge Manager
+# Ghosty Bingo
 
-Static website, no Firebase, no external scripts, no backend.
+Ghosty Bingo is a customizable multiplayer challenge board designed for Counter-Strike, community events and livestreams. Players complete individual challenges, track progress and work together to achieve Bingo.
 
-## Install on GitHub Pages
-Upload index.html, overlay.html, app.js, model.js and style.css to the root of your existing ghosty-bingo repository. Replace the old versions. Keep the existing Pages URL and hash (#key=...). Refresh with Ctrl+F5. The old config.js is no longer used and can be removed.
+The application runs directly in the browser using HTML, CSS and JavaScript. No Firebase, backend, account or installation is required.
 
-## Play
-Select a player, then click a standard challenge to toggle its colored circle. For a counter challenge left-click adds one; right-click subtracts one. At the limit the counter becomes a solid circle. Right-clicking again reopens the counter. Each player has independent progress.
+## Features
 
-Edit board opens the General tab and lets you change each field's name, Counter switch, numeric limit and shuffle lock. Counter is OFF by default. Names are displayed exactly as typed: enter “10 Scout Kills” if you want that exact title. Save board commits changes and adds non-empty challenges to the permanent pool. Changing challenges, size or removing players archives previous progress before resetting it. Player IDs stay stable when renamed. Removing and re-adding a player creates a new identity.
+- Customizable board size, challenge names, player names and colors.
+- Support for up to eight players.
+- Individual Bingo and collaborative Team Bingo across rows, columns and diagonals.
+- Animated golden borders, with a brighter effect for mixed Team Bingo lines.
+- Independently adjustable Bingo animations.
+- Optional per-field counters with custom targets and individual player progress.
+- Automatic colored completion circles when counter targets are reached.
+- Permanent challenge pool with completion history and player statistics.
+- Shuffle mode with challenge filters, duplicate prevention and lockable fields.
+- Session history and JSON backup import/export.
+- Dedicated, clean overlay page for livestreams.
 
-Team Bingo counts every complete row, column and diagonal covered collectively by any players. A line completed by one player alone uses the individual gold border; genuinely mixed lines use the brighter six-pixel team border. Both effects can be independently switched off. When a mixed and individual line intersect, the brighter border wins.
+## How to play
 
-Settings tabs: General, Effects, Statistics, Challenge pool, Shuffle, History & backup. Statistics include unique challenges completed during archived sessions and the current session. New = none of the active players completed it; Someone passed = some but not all active players completed it; Accomplished = all active players completed it. Changing a challenge's name/counter/limit creates a separate pool entry (old history stays associated with the previous entry). Identical names and counter configurations reuse a pool entry. Shuffle picks without duplicate IDs, retains locked fields and reports insufficient eligible items. Locked challenges are retained even if outside the chosen filter. Shuffle and Reset progress archive current results before starting fresh. Export a JSON backup regularly. Import replaces all local data after confirmation.
+1. Open the website and configure the board, players and challenges using **Edit board**.
+2. Select a player before clicking a challenge.
+3. For standard challenges, left-click to toggle completion.
+4. For counter challenges, left-click to increase progress and right-click to decrease it. Reaching the target automatically displays a colored completion circle.
+5. Complete a row, column or diagonal individually or together to achieve Bingo.
 
-## Storage and overlay
-V2 reuses the V1 localStorage key (ghosty-bingo-local-v1:<key>) and migrates existing names, colors, board tasks, marks and the glow setting on first load. No Firebase data is imported automatically. Back up your browser data before deployment; V1 cannot read V2-format saves. Keep the same website origin, browser profile and URL hash to retain the save. Control and overlay tabs share changes only when they use the same localStorage context. OBS commonly uses its own separate browser context; use a window capture of the overlay tab if the OBS browser source does not share state. Different devices do not synchronize without an external service. No live OBS test has been performed.
+Counters are disabled by default. Enable the counter switch in a field's settings and enter a target to track numerical progress.
 
-## Verification
-Run `node --experimental-default-type=module test-model.mjs` using Node 22+. Browser UI and OBS integration require a live manual test.
+## Settings
+
+| Tab | Description |
+| --- | --- |
+| General | Configure board size, players, challenge names, counters and locked fields. |
+| Effects | Enable or disable individual and Team Bingo animations. |
+| Statistics | View individual, collective and all-player challenge completion. |
+| Challenge pool | Save challenges and filter them by completion status. |
+| Shuffle | Generate a new board from eligible saved challenges while retaining locked fields. |
+| History & backup | Review previous sessions and export or import saved data. |
+
+Challenge statuses are calculated for the active players: **New** means nobody has completed the challenge, **Someone passed** means some players have completed it, and **Accomplished** means everyone has completed it.
+
+## GitHub Pages
+
+The website can be hosted for free using GitHub Pages. Upload `index.html`, `overlay.html`, `app.js`, `model.js` and `style.css` to the repository root. Enable GitHub Pages under **Settings → Pages**, using the desired branch and root directory.
+
+## Streaming overlay
+
+Use the OBS overlay link provided by the website to display the board without editing controls. The overlay and control page share updates when they use the same browser storage context. If OBS uses separate browser storage, capture the overlay tab using Window Capture instead.
+
+## Data storage
+
+Board progress, challenge collections, settings and session history are stored locally in the browser. Resetting progress or shuffling the board archives the current results without deleting the challenge collection.
+
+Keep the same website address, URL hash and browser profile to access saved data. Export JSON backups regularly, especially before clearing browser data or moving to a different device. Importing a backup replaces the current local data after confirmation.
+
+Live synchronization between separate devices or independent browser storage contexts is not supported without an additional synchronization service.
