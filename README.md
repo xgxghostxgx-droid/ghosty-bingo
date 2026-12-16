@@ -1,58 +1,65 @@
 # Ghosty Bingo
 
-Ghosty Bingo is a customizable multiplayer challenge board designed for Counter-Strike, community events and livestreams. Players complete individual challenges, track progress and work together to achieve Bingo.
+Ghosty Bingo ist ein anpassbares Multiplayer-Bingo für Counter-Strike, Community-Events und Livestreams. Spieler können individuelle Herausforderungen abschließen, ihren Fortschritt verfolgen und gemeinsam ein Bingo erreichen.
 
-The application runs directly in the browser using HTML, CSS and JavaScript. No Firebase, backend, account or installation is required.
+Die Anwendung läuft direkt im Browser mit HTML, CSS und JavaScript. Firebase, ein eigener Server, ein Benutzerkonto oder eine Installation sind nicht erforderlich.
 
-## Features
+## Funktionen
 
-- Customizable board size, challenge names, player names and colors.
-- Support for up to eight players.
-- Individual Bingo and collaborative Team Bingo across rows, columns and diagonals.
-- Animated golden borders, with a brighter effect for mixed Team Bingo lines.
-- Independently adjustable Bingo animations.
-- Optional per-field counters with custom targets and individual player progress.
-- Automatic colored completion circles when counter targets are reached.
-- Permanent challenge pool with completion history and player statistics.
-- Shuffle mode with challenge filters, duplicate prevention and lockable fields.
-- Session history and JSON backup import/export.
-- Dedicated, clean overlay page for livestreams.
+- Frei einstellbare Spielfeldgröße, Aufgaben, Spielernamen und Spielerfarben.
+- Unterstützung für bis zu acht Spieler.
+- Einzel-Bingo und gemeinschaftliches Team-Bingo über Reihen, Spalten und Diagonalen.
+- Animierte goldene Leuchtränder mit einem helleren Effekt für gemischte Team-Bingos.
+- Unabhängig aktivierbare und deaktivierbare Bingo-Animationen.
+- Optionale Zähler pro Spielfeld mit individuellen Zielwerten und separatem Fortschritt für jeden Spieler.
+- Automatische farbige Kreise beim Erreichen des Zielwerts.
+- Dauerhaft gespeicherter Aufgabenpool mit Erfolgshistorie und Spielerstatistiken.
+- Zufallsmodus mit Aufgabenfiltern, Vermeidung doppelter Aufgaben und fixierbaren Spielfeldern.
+- Spielverlauf sowie Import und Export von JSON-Sicherungen.
+- Separate Overlay-Ansicht für Livestreams ohne Bedienelemente.
 
-## How to play
+## Spielanleitung
 
-1. Open the website and configure the board, players and challenges using **Edit board**.
-2. Select a player before clicking a challenge.
-3. For standard challenges, left-click to toggle completion.
-4. For counter challenges, left-click to increase progress and right-click to decrease it. Reaching the target automatically displays a colored completion circle.
-5. Complete a row, column or diagonal individually or together to achieve Bingo.
+1. Webseite öffnen und über die Spielfeldbearbeitung Größe, Spieler und Aufgaben festlegen.
+2. Einen Spieler auswählen, bevor ein Feld angeklickt wird.
+3. Bei normalen Aufgaben wird die Markierung per Linksklick gesetzt oder entfernt.
+4. Bei Aufgaben mit Zähler erhöht ein Linksklick den Fortschritt um eins. Ein Rechtsklick verringert ihn um eins. Sobald der Zielwert erreicht ist, erscheint automatisch ein farbiger Kreis.
+5. Eine vollständige Reihe, Spalte oder Diagonale ergibt ein Einzel-Bingo oder ein gemeinschaftliches Team-Bingo.
 
-Counters are disabled by default. Enable the counter switch in a field's settings and enter a target to track numerical progress.
+Zähler sind standardmäßig deaktiviert. Sie können in den Einstellungen jedes einzelnen Feldes aktiviert und mit einem individuellen Zielwert versehen werden.
 
-## Settings
+## Einstellungen
 
-| Tab | Description |
+| Bereich | Beschreibung |
 | --- | --- |
-| General | Configure board size, players, challenge names, counters and locked fields. |
-| Effects | Enable or disable individual and Team Bingo animations. |
-| Statistics | View individual, collective and all-player challenge completion. |
-| Challenge pool | Save challenges and filter them by completion status. |
-| Shuffle | Generate a new board from eligible saved challenges while retaining locked fields. |
-| History & backup | Review previous sessions and export or import saved data. |
+| Allgemein | Spielfeldgröße, Spieler, Aufgaben, Zähler und fixierte Felder konfigurieren. |
+| Effekte | Animationen für Einzel- und Team-Bingos ein- oder ausschalten. |
+| Statistiken | Individuell, gemeinsam und von allen Spielern abgeschlossene Aufgaben anzeigen. |
+| Aufgabenpool | Aufgaben speichern und nach ihrem Erfolgsstatus filtern. |
+| Zufallsmodus | Ein neues Spielfeld aus gespeicherten Aufgaben erstellen und fixierte Felder beibehalten. |
+| Verlauf und Sicherung | Vergangene Spielrunden ansehen und gespeicherte Daten exportieren oder importieren. |
 
-Challenge statuses are calculated for the active players: **New** means nobody has completed the challenge, **Someone passed** means some players have completed it, and **Accomplished** means everyone has completed it.
+Der Aufgabenstatus richtet sich nach den aktiven Spielern:
+
+- **Neu (New):** Noch kein Spieler hat die Aufgabe abgeschlossen.
+- **Teilweise abgeschlossen (Someone passed):** Mindestens ein Spieler, aber noch nicht alle, haben die Aufgabe abgeschlossen.
+- **Abgeschlossen (Accomplished):** Alle aktiven Spieler haben die Aufgabe abgeschlossen.
 
 ## GitHub Pages
 
-The website can be hosted for free using GitHub Pages. Upload `index.html`, `overlay.html`, `app.js`, `model.js` and `style.css` to the repository root. Enable GitHub Pages under **Settings → Pages**, using the desired branch and root directory.
+Die Webseite kann kostenlos über GitHub Pages bereitgestellt werden. Dazu die Dateien `index.html`, `overlay.html`, `app.js`, `model.js` und `style.css` in das Hauptverzeichnis des GitHub-Repositories hochladen. Anschließend unter **Settings → Pages** den gewünschten Branch und das Hauptverzeichnis (`/ (root)`) für die Veröffentlichung auswählen.
 
-## Streaming overlay
+## Streaming-Overlay
 
-Use the OBS overlay link provided by the website to display the board without editing controls. The overlay and control page share updates when they use the same browser storage context. If OBS uses separate browser storage, capture the overlay tab using Window Capture instead.
+Über den OBS-Overlay-Link der Webseite lässt sich das Spielfeld ohne Bearbeitungselemente im Livestream anzeigen. Die Steuerungsseite und das Overlay übernehmen Änderungen, wenn beide denselben Browserspeicher verwenden. Falls OBS einen separaten Browserspeicher verwendet, kann der Overlay-Tab stattdessen per Fensteraufnahme eingebunden werden.
 
-## Data storage
+## Datenspeicherung und Sicherung
 
-Board progress, challenge collections, settings and session history are stored locally in the browser. Resetting progress or shuffling the board archives the current results without deleting the challenge collection.
+Spielstand, Aufgabenpool, Einstellungen und Spielverlauf werden lokal im Browser gespeichert. Beim Zurücksetzen des Fortschritts oder beim Erstellen eines neuen Spielfeldes im Zufallsmodus werden die bisherigen Ergebnisse archiviert, ohne den Aufgabenpool zu löschen.
 
-Keep the same website address, URL hash and browser profile to access saved data. Export JSON backups regularly, especially before clearing browser data or moving to a different device. Importing a backup replaces the current local data after confirmation.
+Für den Zugriff auf gespeicherte Daten müssen dieselbe Webseitenadresse, derselbe URL-Hash und dasselbe Browserprofil verwendet werden. Regelmäßige JSON-Sicherungen werden empfohlen, insbesondere vor dem Löschen von Browserdaten oder einem Gerätewechsel. Beim Import einer Sicherung werden die aktuellen lokalen Daten nach einer Bestätigung ersetzt.
 
-Live synchronization between separate devices or independent browser storage contexts is not supported without an additional synchronization service.
+Eine automatische Live-Synchronisierung zwischen verschiedenen Geräten oder getrennten Browserspeichern ist ohne einen zusätzlichen Synchronisierungsdienst nicht möglich.
+
+### Spieleranzeige
+Bei drei bis acht Spielern werden Kreise und Zähler auf zwei Reihen verteilt. Eine unvollständige zweite Reihe wird zentriert. Dies gilt auch für das OBS-Overlay.
